@@ -17,14 +17,22 @@ Swift and Python:
 The `messaoud-mode` skill (`SKILL.md`) is the discipline that goes with the tools: First Make it
 Work, Then Make it Right, then Follow Practice.
 
-## Supported platform
+## Supported platforms
 
-macOS, on Apple Silicon and on Intel. There is no build for any other platform.
+- macOS, on Apple Silicon and on Intel;
+- Linux with glibc 2.35 or later, on x86_64 and on aarch64;
+- Windows, on x86_64.
+
+The tool was tested on macOS on Apple Silicon, on Linux on x86_64 (Ubuntu 26.04) and aarch64
+(Debian 13), and on Windows on x86_64 (Windows Server 2025). The Intel Mac build was never run.
+There is no build for any other platform.
 
 ## Install
 
 The tool needs `rg` (ripgrep) on the `PATH`, and `git` to find the changed code. The URLs below
 start working with the first published release.
+
+### macOS and Linux
 
 Install the binary. The script puts it in `~/.cargo/bin` and adds that directory to your `PATH` if
 it is not there:
@@ -39,6 +47,26 @@ Install the skill, with its MIT notice:
 mkdir -p ~/.claude/skills/messaoud-mode
 curl --proto '=https' --tlsv1.2 -LsSf https://github.com/Mess69/messaoud-mode-releases/releases/latest/download/messaoud-mode-skill.tar.gz | tar -xzf - -C ~/.claude/skills/messaoud-mode
 ```
+
+### Windows
+
+In PowerShell. Install the binary. The script puts it in `%USERPROFILE%\.cargo\bin` and adds that
+directory to your user `PATH` if it is not there:
+
+```powershell
+powershell -ExecutionPolicy Bypass -c "irm https://github.com/Mess69/messaoud-mode-releases/releases/latest/download/messaoud-mode-installer.ps1 | iex"
+```
+
+Install the skill in `%USERPROFILE%\.claude\skills\messaoud-mode`, with its MIT notice:
+
+```powershell
+$skill = "$env:USERPROFILE\.claude\skills\messaoud-mode"
+New-Item -ItemType Directory -Force $skill | Out-Null
+Invoke-WebRequest https://github.com/Mess69/messaoud-mode-releases/releases/latest/download/messaoud-mode-skill.tar.gz -OutFile "$env:TEMP\messaoud-mode-skill.tar.gz"
+tar -xzf "$env:TEMP\messaoud-mode-skill.tar.gz" -C $skill
+```
+
+### Then, on every system
 
 Open a new terminal, so that the `PATH` is up to date, and register the MCP server:
 
